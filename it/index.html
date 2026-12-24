@@ -88,7 +88,7 @@
           <a class="btn btn-ink" href="https://fdroid.link/#https://hexrelic.github.io/fdroid/repo?fingerprint=BB1709DC3912D984DF24876838BCF2A168500F2072516125BA6C3BF942E1731E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi il repository</a>
           <a class="btn btn-line" href="#apps">Guarda le app</a>
         </div>
-        <p class="fine">Funziona con F-Droid, Droid-ify e Neo Store. Ogni app è anche su GitHub e su Obtainium.</p>
+        <p class="fine">Funziona con F-Droid, Droid-ify e Neo Store. Ogni app Android è anche su GitHub e su Obtainium.</p>
       </div>
 
       <figure class="cert" aria-labelledby="cert-title">
@@ -162,6 +162,27 @@
           <div class="app-shot" aria-hidden="true"><img src="/assets/scorch/browser.webp" width="540" height="1200" loading="lazy" alt=""></div>
         </article>
       </div>
+
+      <h3 class="apps-more">Di HexRelic anche per Linux.</h3>
+      <div class="apps-grid">
+        <article class="app-sheet fcmgr">
+          <div class="info">
+            <div class="app-id"><img src="/assets/fcmgr/icon-192.png" width="192" height="192" alt="" loading="lazy" decoding="async"><div><b>fcmgr</b><span>Versione 0.8.0, Linux</span></div></div>
+            <p class="what">Un gestore terminale senza root per microVM Firecracker: guest Debian, Ubuntu o Arch
+              in pochi secondi, il tutto come tuo utente. Nessun daemon, nessun sudo.</p>
+            <ul class="ticks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>I guest si avviano in pochi secondi</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Nessun daemon e nessun sudo</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Inoltro di porte, snapshot, cloni e template</span></li>
+            </ul>
+            <div class="app-links">
+              <a class="btn btn-line" href="/it/fcmgr/">Scopri fcmgr</a>
+              <a href="https://github.com/HexRelic/fcmgr">Codice sorgente</a>
+            </div>
+          </div>
+          <div class="app-shot" aria-hidden="true"><img src="/assets/fcmgr/instances.webp" width="1096" height="719" loading="lazy" alt=""></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -190,9 +211,37 @@
           <p class="hand-addr"><a href="https://hexrelic.github.io/fdroid/repo" id="hand-addr">https://hexrelic.github.io/fdroid/repo</a><button class="copy" type="button" data-copy="hand-addr">Copia</button></p>
         </div>
       </div>
-      <p class="alt"><b>Preferisci non aggiungere un repository?</b> Ogni app è anche nella sua pagina delle release
-        su GitHub e su Obtainium. Tutti e tre installano lo stesso file, firmato con la stessa chiave, così puoi
+      <p class="alt"><b>Preferisci non aggiungere un repository?</b> Ogni app Android è anche nella sua pagina delle
+        release su GitHub e su Obtainium. Tutti e tre installano lo stesso file, firmato con la stessa chiave, così puoi
         cambiare in seguito senza reinstallare.</p>
+
+      <div class="linux-add" id="add-linux">
+        <h3 class="apps-more">E sul desktop Linux.</h3>
+        <p class="lede">HexRelic ha un repository apt e uno pacman per Linux. Lo aggiungi una volta, e <a href="/it/fcmgr/">fcmgr</a> si aggiorna con il resto del sistema. Prima di fidarti della chiave, controlla che abbia questa impronta:</p>
+        <div class="fpr"><code id="fpr-linux">663E B9D6 9838 0871 35FE F46C 646C 7AC1 78EA 6CC4</code><button type="button" data-copy="fpr-linux">Copia</button></div>
+        <div class="ways ways-linux">
+          <div>
+            <h3>apt</h3>
+            <p>Debian, Ubuntu e Mint. Il secondo comando deve stampare l'impronta qui sopra; se non lo fa, fermati. apt si fida della chiave solo per questo repository.</p>
+            <div class="cmd"><pre id="home-apt"><span class="p">$ </span>sudo curl -fsSLo /usr/share/keyrings/hexrelic-archive-keyring.gpg https://hexrelic.github.io/packages/apt/hexrelic-archive-keyring.gpg
+<span class="p">$ </span>gpg --show-keys /usr/share/keyrings/hexrelic-archive-keyring.gpg
+<span class="p">$ </span>sudo curl -fsSLo /etc/apt/sources.list.d/hexrelic.sources https://hexrelic.github.io/packages/apt/hexrelic.sources
+<span class="p">$ </span>sudo apt update &amp;&amp; sudo apt install firecracker-manager</pre><button type="button" data-copy-cmd="home-apt">Copia</button></div>
+          </div>
+          <div>
+            <h3>pacman</h3>
+            <p>Arch. Controlla la chiave nello stesso modo e rendila affidabile, poi aggiungi il repository in fondo a <code>/etc/pacman.conf</code> e aggiorna.</p>
+            <div class="cmd"><pre id="home-arch"><span class="p">$ </span>curl -fsSLO https://hexrelic.github.io/packages/hexrelic.asc
+<span class="p">$ </span>gpg --show-keys hexrelic.asc
+<span class="p">$ </span>sudo pacman-key --add hexrelic.asc
+<span class="p">$ </span>sudo pacman-key --lsign-key 663EB9D69838087135FEF46C646C7AC178EA6CC4</pre><button type="button" data-copy-cmd="home-arch">Copia</button></div>
+            <div class="cmd"><pre id="home-conf">[hexrelic]
+SigLevel = Required DatabaseRequired
+Server = https://hexrelic.github.io/packages/arch</pre><button type="button" data-copy-cmd="home-conf">Copia</button></div>
+            <div class="cmd"><pre id="home-sync"><span class="p">$ </span>sudo pacman -Syu firecracker-manager</pre><button type="button" data-copy-cmd="home-sync">Copia</button></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -262,7 +311,7 @@
           <summary>Le app raccolgono qualcosa?<span class="x" aria-hidden="true"></span></summary>
           <p>Niente account, niente pubblicità, niente statistiche. L'informativa sulla privacy di ogni app dice
             esattamente cosa succede ai dati: WitnessClip invia solo un hash dell'audio per ottenere un'ora
-            certificata, e Scorch non ha alcun permesso di rete.</p>
+            certificata, Scorch non ha alcun permesso di rete e fcmgr va online solo per i download che chiedi.</p>
         </details>
         <details>
           <summary>Questo sito mi traccia?<span class="x" aria-hidden="true"></span></summary>
@@ -313,6 +362,7 @@
         <ul>
           <li><a href="/it/witnessclip/">WitnessClip</a></li>
           <li><a href="/it/scorch/">Scorch</a></li>
+          <li><a href="/it/fcmgr/">fcmgr</a></li>
         </ul>
       </div>
       <div>
@@ -332,7 +382,7 @@
       </div>
     </div>
     <div class="legal">
-      <span>© 2026 HexRelic. App con licenza GPL-3.0-or-later. I nomi e le icone di WitnessClip e Scorch sono marchi di HexRelic.</span>
+      <span>© 2026 HexRelic. WitnessClip e Scorch hanno licenza GPL-3.0-or-later, fcmgr licenza MIT. I nomi e le icone di WitnessClip, Scorch e fcmgr sono marchi di HexRelic.</span>
       <span>Composto in Charter e JetBrains Mono (<a href="/fonts/LICENSES.txt">licenze dei caratteri</a>). Nessun cookie, nessun tracciamento.</span>
     </div>
   </div>

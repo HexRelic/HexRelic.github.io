@@ -370,3 +370,18 @@ footer { background: var(--paper-2); font-size: 16.5px; color: var(--ink-2); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .live-wave span { transform: scaleY(var(--s)); }
 }
+
+/* command blocks with a copy button, and the fingerprint of a key */
+.cmd { position: relative; margin: 0 0 18px; border-radius: 8px; background: var(--term); }
+.cmd pre { margin: 0; padding: 14px 16px; padding-right: 76px; font: 13.5px/1.75 var(--mono); color: #e6edf3; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd pre .p { color: #9fb2c2; user-select: none; }
+.cmd pre .c { color: #7d93a6; }
+.cmd button { all: unset; position: absolute; right: 10px; top: 10px; cursor: pointer; padding: 2px 8px; border-radius: 4px; font-size: 14px; color: #78dacb; text-decoration: underline; text-underline-offset: 3px; }
+.cmd button:focus-visible { outline: 2px solid #78dacb; outline-offset: 2px; }
+.cmd button.done { color: #e6edf3; text-decoration: none; }
+.fpr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: -6px 0 22px; }
+.fpr code { font: 15px/1.6 var(--mono); letter-spacing: .04em; color: var(--ink); background: var(--tint); padding: 6px 10px; }
+.fpr button { all: unset; cursor: pointer; font-size: 15px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.fpr button.done { color: var(--ink); text-decoration: none; }
+.fpr button:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
+@media (max-width: 600px) { .cmd pre { font-size: 12.5px; padding-right: 16px; padding-top: 38px; } }

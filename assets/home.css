@@ -1,9 +1,9 @@
 /* HexRelic landing page: the repository certificate, the apps, how an app gets to a phone. Loaded after site.css. */
 
 /* each app keeps its own accent on the landing page */
-:root { --wc: #2a8a7e; --sc: #c4561d; --sc-ink: #a63d0b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wc: #4fc4b4; --sc: #f5a97f; --sc-ink: #f5a97f; } }
-:root[data-theme="dark"] { --wc: #4fc4b4; --sc: #f5a97f; --sc-ink: #f5a97f; }
+:root { --wc: #2a8a7e; --sc: #c4561d; --sc-ink: #a63d0b; --fc: #2f6be0; --fc-ink: #2a5ec2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wc: #4fc4b4; --sc: #f5a97f; --sc-ink: #f5a97f; --fc: #89b4fa; --fc-ink: #89b4fa; } }
+:root[data-theme="dark"] { --wc: #4fc4b4; --sc: #f5a97f; --sc-ink: #f5a97f; --fc: #89b4fa; --fc-ink: #89b4fa; }
 
 /* ---------- hero ---------- */
 .top .narrow { display: none; }
@@ -77,6 +77,14 @@
 .chain h3 { font-size: 20px; margin-bottom: 8px; }
 .chain p { margin: 0; font-size: 16.5px; color: var(--ink-2); }
 
+/* apps for Linux: a wide sheet with a terminal screenshot */
+.apps-more { margin: 72px 0 0; font-size: 26px; }
+.apps-more + .apps-grid { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+.app-sheet.fcmgr { --accent: var(--fc); --accent-ink: var(--fc-ink); grid-template-columns: minmax(0, 1fr) minmax(0, 480px); padding: 34px 36px 36px; }
+.app-sheet.fcmgr .info { padding-bottom: 0; }
+.app-sheet.fcmgr .app-shot { align-self: center; justify-self: stretch; width: auto; height: auto; padding: 0; border-radius: 14px; background: #12141f; overflow: hidden; box-shadow: 0 0 0 1px var(--rule), 0 24px 44px -26px rgba(var(--sh), .55); }
+.app-sheet.fcmgr .app-shot img { width: 100%; height: auto; border-radius: 0; display: block; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
   .apps-grid { grid-template-columns: minmax(0, 1fr); }
@@ -109,3 +117,14 @@
   .app-shot img { border-radius: 22px 22px 0 0; }
   .alt { padding: 18px 20px; }
 }
+@media (max-width: 1080px) {
+  .app-sheet.fcmgr { grid-template-columns: minmax(0, 1fr); }
+  .app-sheet.fcmgr .app-shot { justify-self: center; max-width: 560px; }
+}
+@media (max-width: 600px) { .app-sheet.fcmgr { padding: 28px 22px 24px; } }
+/* HexRelic's repository for Linux */
+.linux-add .lede { margin-bottom: 18px; }
+.linux-add .fpr { margin: 0 0 4px; }
+.ways-linux { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+.ways-linux .cmd { margin-bottom: 12px; }
+@media (max-width: 960px) { .ways-linux { grid-template-columns: minmax(0, 1fr); } }

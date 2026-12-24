@@ -95,6 +95,20 @@
     });
   });
 
+  /* ===== copy buttons of command blocks: without the prompts and comments ===== */
+  document.querySelectorAll("[data-copy-cmd]").forEach((btn) => {
+    const pre = $(btn.dataset.copyCmd);
+    btn.textContent = T.copy;
+    btn.addEventListener("click", async () => {
+      const c = pre.cloneNode(true);
+      c.querySelectorAll(".p, .c").forEach((x) => x.remove());
+      const text = c.textContent.split("\n").map((s) => s.trimEnd()).filter(Boolean).join("\n") + "\n";
+      try { await navigator.clipboard.writeText(text); btn.textContent = T.copied; btn.classList.add("done"); }
+      catch { getSelection().selectAllChildren(pre); btn.textContent = T.selected; }
+      setTimeout(() => { btn.textContent = T.copy; btn.classList.remove("done"); }, 2200);
+    });
+  });
+
   /* ===== outro seal ring and footer microprint, where the page has them ===== */
   const og = $("outro-rings");
   if (og) for (let i = 0; i < 14; i++) addPath(og, ring(72 + i * 2.4, 4, 20, i * .32, 1.2, 5, i * .2));
