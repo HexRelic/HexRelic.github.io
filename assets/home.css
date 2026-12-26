@@ -128,3 +128,19 @@
 .ways-linux { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
 .ways-linux .cmd { margin-bottom: 12px; }
 @media (max-width: 960px) { .ways-linux { grid-template-columns: minmax(0, 1fr); } }
+
+.app-sheet.ws { --accent: #c6ff3d; --accent-ink: var(--link); grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); padding: 34px 36px 36px; }
+.app-sheet.ws::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #c6ff3d 0 12.5%, #ffd84d 12.5% 25%, #3bf0a5 25% 37.5%, #22e6f2 37.5% 50%, #ff7a45 50% 62.5%, #5b8cff 62.5% 75%, #ff3d9e 75% 87.5%, #a45cff 87.5% 100%); }
+.app-sheet.ws .info { padding-bottom: 0; }
+.app-sheet.ws .app-id img { border-radius: 0; box-shadow: none; }
+.app-sheet.ws .app-shot { align-self: center; justify-self: stretch; width: auto; height: auto; padding: 0; border-radius: 12px; background: #0b1026; overflow: hidden; box-shadow: 0 0 0 2px #05070f, 6px 6px 0 #ff3d9e; }
+.app-sheet.ws .app-shot img { width: 100%; height: auto; border-radius: 0; display: block; }
+.app-sheet.ws .ticks li:nth-child(1) svg { stroke: #e00077; }
+.app-sheet.ws .ticks li:nth-child(2) svg { stroke: #0fa3b8; }
+.app-sheet.ws .ticks li:nth-child(3) svg { stroke: #7a34e0; }
+@media (max-width: 1080px) {
+  .app-sheet.ws { grid-template-columns: minmax(0, 1fr); }
+  .app-sheet.ws .app-shot { align-self: stretch; justify-self: center; max-width: 560px; }
+}
+@media (max-width: 600px) { .app-sheet.ws { padding: 28px 22px 24px; } }
