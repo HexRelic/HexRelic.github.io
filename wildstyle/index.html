@@ -254,7 +254,7 @@
       <div class="installer">
         <div class="tabs" role="tablist" aria-label="Ways to get Wildstyle" aria-orientation="vertical" id="way-tabs">
           <span class="ind" aria-hidden="true"></span>
-          <button role="tab" id="wt-1" aria-controls="wp-1" aria-selected="true"><b>Obsidian</b><span>Copy two files into your vault's themes folder.</span></button>
+          <button role="tab" id="wt-1" aria-controls="wp-1" aria-selected="true"><b>Obsidian</b><span>Install it from the app's own theme list.</span></button>
           <button role="tab" id="wt-2" aria-controls="wp-2" aria-selected="false" tabindex="-1"><b>Any other app</b><span>Open its folder and follow the steps.</span></button>
           <button role="tab" id="wt-3" aria-controls="wp-3" aria-selected="false" tabindex="-1"><b>The palette files</b><span>CSS variables and swatches for other tools.</span></button>
           <button role="tab" id="wt-4" aria-controls="wp-4" aria-selected="false" tabindex="-1"><b>Your whole desktop</b><span>Through LinuxRicer, in one go.</span></button>
@@ -263,7 +263,8 @@
           <div class="panel" id="wp-1" role="tabpanel" aria-labelledby="wt-1">
             <div>
               <h3>Wildstyle for Obsidian</h3>
-              <p>Get the repository, make the theme folder in your vault, and copy the theme into it:</p>
+              <p>It's in <a href="https://community.obsidian.md/themes/wildstyle">Obsidian's directory</a>. In Obsidian, open Settings, Appearance, Themes, Manage, search for Wildstyle and install it. Updates come the same way.</p>
+              <p>To install it by hand, get the repository, make the theme folder in your vault, and copy the theme into it:</p>
               <div class="cmd"><pre id="cmd-ob"><span class="p">$ </span>git clone https://github.com/HexRelic/wildstyle
 <span class="p">$ </span>mkdir -p "/path/to/vault/.obsidian/themes/Wildstyle"
 <span class="p">$ </span>cp wildstyle/ports/obsidian/theme.css wildstyle/ports/obsidian/manifest.json "/path/to/vault/.obsidian/themes/Wildstyle/"</pre><button type="button" data-copy-cmd="cmd-ob">Copy</button></div>
