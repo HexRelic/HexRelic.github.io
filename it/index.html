@@ -165,6 +165,23 @@
 
       <h3 class="apps-more">Di HexRelic anche per Linux.</h3>
       <div class="apps-grid">
+        <article class="app-sheet lr">
+          <div class="info">
+            <div class="app-id"><img src="/assets/linuxricer/icon-192.png" width="192" height="192" alt=""><div><b>LinuxRicer</b><span>Versione 1.11.1, Linux</span></div></div>
+            <p class="what">Dà a tutto il desktop Linux lo stesso aspetto partendo da una palette, e mostra ogni modifica prima di farla.</p>
+            <ul class="ticks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>86 target, da GTK al prompt del terminale</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Annulla per ogni applicazione, e la configurazione originale conservata</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>114 rice, 54 disegnati fino alle icone</span></li>
+            </ul>
+            <div class="app-links">
+              <a class="btn btn-line" href="/it/linuxricer/">Scopri LinuxRicer</a>
+              <a href="https://github.com/HexRelic/LinuxRicer">Codice sorgente</a>
+            </div>
+          </div>
+          <div class="app-shot" aria-hidden="true"><img src="/assets/linuxricer/ws-look.webp" width="1280" height="800" loading="lazy" alt=""></div>
+        </article>
+
         <article class="app-sheet fcmgr">
           <div class="info">
             <div class="app-id"><img src="/assets/fcmgr/icon-192.png" width="192" height="192" alt="" loading="lazy" decoding="async"><div><b>fcmgr</b><span>Versione 0.8.0, Linux</span></div></div>
@@ -237,16 +254,18 @@
 
       <div class="linux-add" id="add-linux">
         <h3 class="apps-more">E sul desktop Linux.</h3>
-        <p class="lede">HexRelic ha un repository apt e uno pacman per Linux. Lo aggiungi una volta, e <a href="/it/fcmgr/">fcmgr</a> si aggiorna con il resto del sistema. Prima di fidarti della chiave, controlla che abbia questa impronta:</p>
+        <p class="lede">HexRelic ha un repository apt e uno pacman per Linux. Lo aggiungi una volta, e <a href="/it/linuxricer/">LinuxRicer</a> e <a href="/it/fcmgr/">fcmgr</a> si aggiornano con il resto del sistema. Prima di fidarti della chiave, controlla che abbia questa impronta:</p>
         <div class="fpr"><code id="fpr-linux">663E B9D6 9838 0871 35FE F46C 646C 7AC1 78EA 6CC4</code><button type="button" data-copy="fpr-linux">Copia</button></div>
         <div class="ways ways-linux">
           <div>
             <h3>apt</h3>
-            <p>Debian, Ubuntu e Mint. Il secondo comando deve stampare l'impronta qui sopra; se non lo fa, fermati. apt si fida della chiave solo per questo repository.</p>
+            <p>Debian, Ubuntu e Mint. Il secondo comando deve stampare l'impronta qui sopra; se non lo fa, fermati. apt si fida della chiave solo per questo repository. Gli ultimi due comandi installano un'app ciascuno: scegli quella che vuoi.</p>
             <div class="cmd"><pre id="home-apt"><span class="p">$ </span>sudo curl -fsSLo /usr/share/keyrings/hexrelic-archive-keyring.gpg https://hexrelic.github.io/packages/apt/hexrelic-archive-keyring.gpg
 <span class="p">$ </span>gpg --show-keys /usr/share/keyrings/hexrelic-archive-keyring.gpg
 <span class="p">$ </span>sudo curl -fsSLo /etc/apt/sources.list.d/hexrelic.sources https://hexrelic.github.io/packages/apt/hexrelic.sources
-<span class="p">$ </span>sudo apt update &amp;&amp; sudo apt install firecracker-manager</pre><button type="button" data-copy-cmd="home-apt">Copia</button></div>
+<span class="p">$ </span>sudo apt update</pre><button type="button" data-copy-cmd="home-apt">Copia</button></div>
+            <div class="cmd"><pre id="home-apt-lr"><span class="p">$ </span>sudo apt install linuxricer</pre><button type="button" data-copy-cmd="home-apt-lr">Copia</button></div>
+            <div class="cmd"><pre id="home-apt-fc"><span class="p">$ </span>sudo apt install firecracker-manager</pre><button type="button" data-copy-cmd="home-apt-fc">Copia</button></div>
           </div>
           <div>
             <h3>pacman</h3>
@@ -258,7 +277,8 @@
             <div class="cmd"><pre id="home-conf">[hexrelic]
 SigLevel = Required DatabaseRequired
 Server = https://hexrelic.github.io/packages/arch</pre><button type="button" data-copy-cmd="home-conf">Copia</button></div>
-            <div class="cmd"><pre id="home-sync"><span class="p">$ </span>sudo pacman -Syu firecracker-manager</pre><button type="button" data-copy-cmd="home-sync">Copia</button></div>
+            <div class="cmd"><pre id="home-sync-lr"><span class="p">$ </span>sudo pacman -Syu linuxricer</pre><button type="button" data-copy-cmd="home-sync-lr">Copia</button></div>
+            <div class="cmd"><pre id="home-sync-fc"><span class="p">$ </span>sudo pacman -Syu firecracker-manager</pre><button type="button" data-copy-cmd="home-sync-fc">Copia</button></div>
           </div>
         </div>
       </div>
@@ -331,7 +351,7 @@ Server = https://hexrelic.github.io/packages/arch</pre><button type="button" dat
           <summary>Le app raccolgono qualcosa?<span class="x" aria-hidden="true"></span></summary>
           <p>Niente account, niente pubblicità, niente statistiche. L'informativa sulla privacy di ogni app dice
             esattamente cosa succede ai dati: WitnessClip invia solo un hash dell'audio per ottenere un'ora
-            certificata, Scorch non ha alcun permesso di rete e fcmgr va online solo per i download che chiedi.</p>
+            certificata, Scorch non ha alcun permesso di rete e LinuxRicer e fcmgr vanno online solo per quello che scegli tu.</p>
         </details>
         <details>
           <summary>Questo sito mi traccia?<span class="x" aria-hidden="true"></span></summary>
@@ -342,7 +362,7 @@ Server = https://hexrelic.github.io/packages/arch</pre><button type="button" dat
         </details>
         <details>
           <summary>È stata usata l'IA per realizzare le app?<span class="x" aria-hidden="true"></span></summary>
-          <p>HexRelic progetta e sviluppa le app con l'aiuto di modelli linguistici di grandi dimensioni, per
+          <p>HexRelic progetta e sviluppa le app con l'aiuto di LLM, per
             velocizzare sviluppo, test e correzioni. Le app in sé non contengono alcuna IA.</p>
         </details>
       </div>
@@ -382,6 +402,7 @@ Server = https://hexrelic.github.io/packages/arch</pre><button type="button" dat
         <ul>
           <li><a href="/it/witnessclip/">WitnessClip</a></li>
           <li><a href="/it/scorch/">Scorch</a></li>
+          <li><a href="/it/linuxricer/">LinuxRicer</a></li>
           <li><a href="/it/fcmgr/">fcmgr</a></li>
           <li><a href="/it/wildstyle/">Wildstyle</a></li>
         </ul>
@@ -403,7 +424,7 @@ Server = https://hexrelic.github.io/packages/arch</pre><button type="button" dat
       </div>
     </div>
     <div class="legal">
-      <span>© 2026 HexRelic. WitnessClip e Scorch hanno licenza GPL-3.0-or-later, fcmgr e Wildstyle licenza MIT. I nomi e le icone di WitnessClip, Scorch e fcmgr sono marchi di HexRelic; il nome e il logo di Wildstyle seguono la sua politica sui marchi.</span>
+      <span>© 2026 HexRelic. WitnessClip, Scorch e LinuxRicer hanno licenza GPL-3.0-or-later, fcmgr e Wildstyle licenza MIT. I nomi e le icone di WitnessClip, Scorch, LinuxRicer e fcmgr sono marchi di HexRelic; il nome e il logo di Wildstyle seguono la sua politica sui marchi.</span>
       <span>Composto in Charter e JetBrains Mono (<a href="/fonts/LICENSES.txt">licenze dei caratteri</a>). Nessun cookie, nessun tracciamento.</span>
     </div>
   </div>

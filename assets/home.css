@@ -144,3 +144,20 @@
   .app-sheet.ws .app-shot { align-self: stretch; justify-self: center; max-width: 560px; }
 }
 @media (max-width: 600px) { .app-sheet.ws { padding: 28px 22px 24px; } }
+
+/* LinuxRicer: a wide sheet with a picture of the app, in the four colours of its bowl */
+:root { --lr: #d61f78; --lr-ink: #b5176a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lr: #ff3d9e; --lr-ink: #ff3d9e; } }
+:root[data-theme="dark"] { --lr: #ff3d9e; --lr-ink: #ff3d9e; }
+.app-sheet.lr { --accent: var(--lr); --accent-ink: var(--lr-ink); grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.app-sheet.lr .app-shot { height: 372px; padding: 7px 0 0 7px; border-radius: 14px 0 0 0; background: #070a1a; }
+.app-sheet.lr .app-shot img { object-position: left top; border-radius: 8px 0 0 0; }
+.app-sheet.lr::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #e36381 0 25%, #e3b155 25% 50%, #55bdae 50% 75%, #6d7de3 75% 100%); }
+.app-sheet.lr .ticks li:nth-child(1) svg { stroke: #e36381; }
+.app-sheet.lr .ticks li:nth-child(2) svg { stroke: #e3b155; }
+.app-sheet.lr .ticks li:nth-child(3) svg { stroke: #55bdae; }
+@media (max-width: 600px) {
+  .app-sheet.lr { grid-template-columns: minmax(0, 1fr); }
+  .app-sheet.lr .app-shot { justify-self: stretch; width: auto; height: 200px; margin-right: -22px; }
+}

@@ -70,4 +70,18 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://hexrelic.github.io/it/wildstyle/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hexrelic.github.io/wildstyle/"/>
   </url>
+  <url>
+    <loc>https://hexrelic.github.io/linuxricer/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexrelic.github.io/linuxricer/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://hexrelic.github.io/it/linuxricer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexrelic.github.io/linuxricer/"/>
+  </url>
+  <url>
+    <loc>https://hexrelic.github.io/it/linuxricer/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexrelic.github.io/linuxricer/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://hexrelic.github.io/it/linuxricer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexrelic.github.io/linuxricer/"/>
+  </url>
 </urlset>
